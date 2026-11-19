@@ -8,6 +8,7 @@
 - [x] Ensure the completed website remains compatible with the supplied verify-story.cjs and verify-dialogue.cjs validation scripts.
 - [x] Provide a working website in Preview with a static deployment declaration, route manifest, and project logo.
 - [x] Replace the current Ranger Maya with the user’s supplied character, mirrored horizontally. Preserve the character’s transparency and full artwork, use it for Maya’s speaking and listening appearances, and leave story text and dialogue behavior unchanged.
+- [x] Mirror Captain Careless horizontally and change his displayed name to exactly `^%?#"!`, including references in the story. Preserve his speech bubble, speaking animation, existing portrait artwork, and all story branches and other characters.
 
 ## Existing evidence
 

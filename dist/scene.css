@@ -9,6 +9,7 @@
 .visual-stage .character[data-who=pip]{height:300px;max-width:220px}
 .visual-stage .character.active-speaker{opacity:1}
 .visual-stage .character .portrait-visual{display:block;width:100%;height:100%;transform-origin:center bottom}
+.visual-stage .character[data-who=careless] .portrait-visual{scale:-1 1}
 .visual-stage .character.talking{animation:none}
 .visual-stage .character.talking .portrait-visual{animation:forest-speaking .65s ease-in-out infinite alternate}
 @keyframes forest-speaking{from{transform:translateY(0) rotate(-.25deg)}to{transform:translateY(-3px) rotate(.45deg)}}
