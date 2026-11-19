@@ -1,0 +1,60 @@
+/* All conversation UI belongs to the forest stage. Assets retain their source pixels. */
+.visual-stage{--bubble-height:240px;height:clamp(650px,80svh,800px);border-radius:18px;overflow:hidden;isolation:isolate;box-shadow:0 9px 32px #25472e12}
+.visual-stage .forest-art{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto}
+.stage-caption{z-index:5;top:18px;left:20px;right:20px;pointer-events:none}.stage-caption .scene-label{font-size:12px;letter-spacing:1px}.stage-caption #forest-state{font-size:12px;padding:6px 10px;max-width:52%;text-align:right}
+.visual-stage .character{z-index:10;bottom:calc(var(--bubble-height) - 65px);height:390px;width:29%;max-width:230px;right:5%;opacity:.87;animation:none;filter:drop-shadow(0 6px 5px #163e292a);transition:opacity .25s}
+.visual-stage .player-character{left:5%;right:auto;max-width:190px}
+.visual-stage .character[data-who=careless]{width:40%;max-width:310px;height:410px;right:1%}
+.visual-stage .character[data-who=maya]{height:335px}
+.visual-stage .character[data-who=pip]{height:300px;max-width:220px}
+.visual-stage .character.active-speaker{opacity:1}
+.visual-stage .character .portrait-visual{display:block;width:100%;height:100%;transform-origin:center bottom}
+.visual-stage .character.talking{animation:none}
+.visual-stage .character.talking .portrait-visual{animation:forest-speaking .65s ease-in-out infinite alternate}
+@keyframes forest-speaking{from{transform:translateY(0) rotate(-.25deg)}to{transform:translateY(-3px) rotate(.45deg)}}
+.visual-stage .speech-bubble{z-index:20;position:absolute;left:14px;right:14px;bottom:14px;height:var(--bubble-height);min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;isolation:isolate;color:#fff9e9}
+.visual-stage .speech-bubble::before{display:none}
+.bubble-art{position:absolute;inset:0;z-index:-1;pointer-events:none}.bubble-art svg{width:100%;height:100%;display:block}
+.speech-bubble[data-theme=neutral]{background:#fff8df;border:2px solid #b6a26a;border-radius:24px 16px 24px 16px;box-shadow:0 6px 18px #163a2730;color:#294b36}
+.speech-bubble[data-theme=neutral]::after{content:'';position:absolute;z-index:-1;left:0;top:0;width:48%;height:50px;background:#e6ce89;border-radius:21px 22px 15px 0;pointer-events:none}
+.visual-stage .speaker-line{position:absolute;top:12px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;margin:0;height:30px}
+.visual-stage .speaker-line b{font-size:16px;font-weight:800;background:none;padding:0;border-radius:0;transform:none;color:inherit}
+.visual-stage .speaker-line #speaker-role{display:none}
+.visual-stage #line-count{display:none}.visual-stage #page-count{font-size:12px;font-weight:600;color:inherit;opacity:.85}
+.visual-stage #typed-text,.visual-stage #text-measure{position:absolute;top:61px;left:24px;right:24px;height:calc(var(--bubble-height) - 132px);min-height:0;margin:0;font-size:16px;font-family:'DM Sans',sans-serif;line-height:1.6;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.visual-stage #typed-text{overflow:hidden}
+.text-measure{visibility:hidden;pointer-events:none;overflow:visible}
+.visual-stage .dialogue-bottom{position:absolute;bottom:16px;left:24px;right:24px;margin:0;align-items:center;min-height:44px;gap:12px}
+.visual-stage .dialogue-bottom>span{font-size:13px;line-height:1.4;color:inherit;opacity:.85;max-width:55%}
+.visual-stage .dialogue-bottom .primary{font-size:14px;padding:10px 14px;min-height:44px;background:#f3f4db;color:#23432e;border:1px solid #d3dcae}
+.visual-stage .dialogue-bottom .primary:disabled{opacity:.6;transform:none}
+.visual-stage #restoration-progress{position:absolute;bottom:66px;left:24px;right:24px;pointer-events:none}
+.visual-stage #restoration-progress .recovery-track{height:5px;margin:0;background:#ffffff66}
+.visual-stage #restoration-caption{position:absolute;top:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden}
+.visual-stage .world-choices{position:absolute;z-index:30;left:22%;right:22%;bottom:calc(var(--bubble-height) + 28px);display:grid;gap:10px;margin:0;padding:0}
+.visual-stage .world-choices:empty{display:none}
+.visual-stage .world-choices button{display:block;min-height:48px;margin:0;padding:12px 17px;border:2px solid #e4ebc4;background:#f9fceff5;color:#234a35;border-radius:16px;box-shadow:0 5px 18px #12332340;font-size:16px;font-weight:600;line-height:1.4;text-align:center;transition:background .2s,transform .2s}
+.visual-stage .world-choices button:hover{background:#def0bb;transform:translateY(-2px)}
+.visual-stage .world-choices button:focus-visible{outline:3px solid #efb340;outline-offset:3px}
+.visual-stage .welcome-overlay{position:absolute;z-index:40;inset:0;margin:0;padding:48px 38px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#123b30f5,#153f30d9 58%,#153f3070);border-radius:0}
+.visual-stage .welcome-overlay h2{font-size:clamp(30px,3.5vw,46px);max-width:520px}.visual-stage .welcome-overlay p{font-size:16px;max-width:450px}.visual-stage .welcome-overlay label{font-size:14px}.visual-stage .welcome-overlay input{font-size:16px;min-height:44px;max-width:320px;width:100%}.visual-stage .welcome-overlay .primary{margin:14px 0 0;align-self:flex-start;font-size:16px;min-height:44px;max-width:320px;width:100%}.visual-stage .welcome-overlay small{font-size:12px;max-width:420px}
+.game-settings button,.game-settings select{min-height:44px;font-size:14px}.speed-label{font-size:14px}.game-toolbar h2{font-size:22px}.game-toolbar>div>span{font-size:12px}.game-settings{gap:12px}.novel-intro p{font-size:16px}
+@media(max-width:1000px){.visual-stage .world-choices{left:15%;right:15%}.visual-stage .speaker-line,.visual-stage .dialogue-bottom{left:20px;right:20px}.visual-stage #typed-text,.visual-stage #text-measure{left:20px;right:20px}.game-toolbar{flex-wrap:wrap}.game-settings{margin-left:auto}}
+@media(max-width:640px){
+ .visual-stage{--bubble-height:260px;height:750px;max-height:none}
+ .stage-caption{top:12px;left:12px;right:12px;align-items:flex-start}.stage-caption .scene-label{font-size:10px;max-width:44%;line-height:1.5}.stage-caption #forest-state{font-size:11px;max-width:50%;line-height:1.4}
+ .visual-stage .character{width:160px;max-width:none;height:310px;right:6px;bottom:calc(var(--bubble-height) - 40px)}
+ .visual-stage .player-character{left:3px;right:auto;width:145px;height:345px}
+ .visual-stage .character[data-who=careless]{right:-8px;width:225px;max-width:none;height:310px}
+ .visual-stage .character[data-who=maya]{height:280px;width:165px;right:0}
+ .visual-stage .character[data-who=pip]{height:245px;width:155px;right:0}
+ .visual-stage .speech-bubble{left:8px;right:8px;bottom:10px}
+ .visual-stage .speaker-line{left:18px;right:18px;top:13px}.visual-stage .speaker-line b{font-size:16px;max-width:63%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.visual-stage #page-count{font-size:12px}
+ .visual-stage #typed-text,.visual-stage #text-measure{left:18px;right:18px;top:61px;height:calc(var(--bubble-height) - 134px);font-size:16px;line-height:1.55}
+ .visual-stage .dialogue-bottom{left:18px;right:18px;bottom:17px;gap:8px}.visual-stage .dialogue-bottom>span{font-size:12px;max-width:49%}.visual-stage .dialogue-bottom .primary{font-size:14px;padding:9px 12px;white-space:normal;max-width:49%}
+ .visual-stage .world-choices{left:14px;right:14px;bottom:calc(var(--bubble-height) + 24px);gap:10px}.visual-stage .world-choices button{font-size:16px;padding:11px 13px;border-radius:14px}
+ .visual-stage .welcome-overlay{padding:30px 22px}.visual-stage .welcome-overlay h2{font-size:36px}.visual-stage .welcome-overlay .eyebrow{font-size:12px;line-height:1.7}.visual-stage .welcome-overlay p{font-size:16px}.game-settings{flex-wrap:wrap;justify-content:flex-start;margin:0;width:100%}.game-toolbar>div:first-child{min-width:0;flex-basis:100%}.novel-shell{padding:0 3%}
+}
+@media(prefers-reduced-motion:reduce){.visual-stage .character .portrait-visual{animation:none!important;transform:none!important}.visual-stage .world-choices button{transition:none}}
+.visual-stage .speaker-line>div{flex:1;min-width:0}.visual-stage .speaker-line b{max-width:100%}
+.visual-stage.choosing .character{transform:translateY(-70px)}@media(max-width:640px){.visual-stage.choosing .character{transform:translateY(-105px)}}
