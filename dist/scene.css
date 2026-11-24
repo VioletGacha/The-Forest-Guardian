@@ -79,3 +79,10 @@
 @keyframes fire-shake{from{transform:translate(-1.5px,1px)}to{transform:translate(1.5px,-1px)}}
 @media(prefers-reduced-motion:reduce){.mega-fire *,.forest-art.burn-damage svg{animation:none!important}}
 .visual-stage:has(.forest-art.burn-damage:not(.novel-soot):not(.novel-recovering):not(.recovering)) .scene-label{color:#fff3df;text-shadow:0 1px 3px #3a1206}
+
+/* After slash-and-burn: a muted, greyer sky with a faint red tint. Restoration lifts it partly. */
+.forest-art .ash-sky{opacity:0;transition:opacity 3s}
+.forest-art.novel-ashen .ash-sky{opacity:.82}
+.forest-art.novel-ashen.novel-recovering .ash-sky{opacity:.55}
+.forest-art.novel-ashen.novel-recovered .ash-sky{opacity:.4}
+.forest-art.novel-ashen svg{filter:saturate(.8)}
