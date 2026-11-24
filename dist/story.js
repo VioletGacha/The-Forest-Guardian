@@ -28,6 +28,6 @@ closing:{chapter:4,speaker:'you',text:'My choices shaped this forest. Protecting
 // Portrait view boxes trim transparent padding at render time, preserving the original PNG pixels.
 Object.assign(window.FOREST_STORY.characters.you,{bubble:'hero',defaultPose:'thinking',talkingPose:'talking',poses:{thinking:{src:'assets/player-guardian.png',viewBox:[0,0,862,1824],size:[862,1824]},talking:{src:'assets/hero-talking.png',viewBox:[952,306,521,1304],size:[2360,1640]}}});
 Object.assign(window.FOREST_STORY.characters.careless,{bubble:'villain',defaultPose:'standing',talkingPose:'standing',poses:{standing:{src:'assets/captain-careless.png',viewBox:[631,162,990,1361],size:[2360,1640]}}});
-Object.assign(window.FOREST_STORY.characters.maya,{bubble:'neutral',defaultPose:'standing',talkingPose:'standing',poses:{standing:{src:'/manus-storage/ranger-maya-mirrored_3e9273b7.png',viewBox:[778,112,699,1265],size:[2048,1423]}}});
+Object.assign(window.FOREST_STORY.characters.maya,{bubble:'neutral',defaultPose:'standing',talkingPose:'standing',poses:{standing:{src:'assets/ranger-maya-mirrored.png',viewBox:[778,112,699,1265],size:[2048,1423]}}});
 window.FOREST_STORY.characters.pip.bubble='neutral';
 // Optional per-node fields: pose (speaker pose), playerPose (listening pose), partner (right-hand character).
