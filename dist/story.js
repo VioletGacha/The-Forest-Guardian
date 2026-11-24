@@ -31,3 +31,4 @@ Object.assign(window.FOREST_STORY.characters.careless,{bubble:'villain',defaultP
 Object.assign(window.FOREST_STORY.characters.maya,{bubble:'neutral',defaultPose:'standing',talkingPose:'standing',poses:{standing:{src:'assets/ranger-maya-mirrored.png',viewBox:[778,112,699,1265],size:[2048,1423]}}});
 window.FOREST_STORY.characters.pip.bubble='neutral';
 // Optional per-node fields: pose (speaker pose), playerPose (listening pose), partner (right-hand character).
+Object.assign(window.FOREST_STORY.characters.pip,{defaultPose:'standing',talkingPose:'standing',poses:{standing:{src:'assets/pip-hornbill.png',viewBox:[10,0,191,196],size:[211,196]}}});
