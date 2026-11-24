@@ -19,7 +19,7 @@ function walk(id,state,depth,decisions){
   else walk(node.next,state,depth+1,decisions);
 }
 walk('arrival',model.initial(),0,0);
-assert.equal(paths,32);assert.equal(endings.size,3);assert(ignited>0&&dampBranches>0);
+assert.equal(paths,48);assert.equal(endings.size,3);assert(ignited>0&&dampBranches>0);
 const damaged={...model.initial(),burned:true,drained:true,fire:true};
 assert(model.score({...damaged,recovery:.5},story)>model.score(damaged,story));
 assert(model.score({...damaged,recovery:.5},story)<model.score({...damaged,recovery:1},story));

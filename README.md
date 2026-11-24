@@ -27,7 +27,7 @@ Children do not handle smouldering cigarettes or fight fires. They alert Ranger 
 
 ## Verification
 
-The story graph has been checked across all 32 paths for valid transitions, five decisions per playthrough, all three endings, cumulative state, conditional ignition, and incomplete recovery. Browser checks cover dialogue reveal and skip, voice controls, persistent consequences, recovery gating, endings, responsive layout, restart, and creator editing.
+The story graph has been checked across all 48 paths for valid transitions, five decisions per playthrough, all three endings, cumulative state, conditional ignition, and incomplete recovery. Browser checks cover dialogue reveal and skip, voice controls, persistent consequences, recovery gating, endings, responsive layout, restart, and creator editing.
 
 ## Player portrait
 
@@ -45,4 +45,4 @@ Character settings in dist/story.js now support bubble ('hero', 'villain', or 'n
 
 Dialogue is measured and paginated to fit the foreground box. Pages do not create extra transcript records or advance the story graph. Choices appear only after the final page. Recovery begins after its explanation is read and blocks progression until complete. Resizing preserves the reader's approximate position without duplicating the transcript. Full unpaginated lines remain in the dialogue history and creator editor.
 
-Checks: node verify-story.cjs covers all 32 story paths. node verify-dialogue.cjs covers 96 pagination cases plus long words, Unicode, asset references, and pose defaults.
+Checks: node verify-story.cjs covers all 48 story paths. node verify-dialogue.cjs covers 96 pagination cases plus long words, Unicode, asset references, and pose defaults.
