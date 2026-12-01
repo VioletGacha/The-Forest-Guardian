@@ -8,6 +8,23 @@ Serve dist/ with any static web server, or open dist/index.html. There is no bui
 
 Original synthesized voice-like sounds follow the letter-by-letter dialogue. Audio begins only after a user gesture. Mute and text speed preferences persist in this browser. Instant text and reduced-motion preferences skip typing animation. No Nintendo audio or assets are used.
 
+### Folder-version minigames — December 1
+
+The four original minigames from `Forest-Guardians-source(2).zip` now run inside the existing story stage. They appear after you finish reading your reply to the corresponding protective choice:
+
+| Minigame | Story choice | Objective |
+| --- | --- | --- |
+| Canopy Crossing | Protect the standing forest instead of clearing it | Collect five survey flags, jump rolling timber, ride the ranger lift, and reach the exit gate. |
+| Guide the Water | Keep peatland water protected instead of draining it | Rotate four channel pieces to connect the source to both peat pools. |
+| Lookout Run | Alert Maya about the smouldering ember | Radio from five posts, time crossings around haze gusts, and reach the gate. |
+| Seeds of Return | Support expert-led restoration | Cross runoff on rafts, launch seed packets into five prepared beds, and reach the gate. |
+
+Use **Arrow keys or A/D** to move, **Space** to jump, and **X** to radio or send seeds. On-screen touch controls provide the same actions. Gold trail-map dots mark unfinished objectives; green dots mark completed ones. Hazards and missed landings return you to a checkpoint without losing completed objectives. Every arcade level requires all five objectives and the exit gate.
+
+**Restart challenge** resets the current level or puzzle. **Back to choices** returns to the original decision, with the abandoned reply removed from the transcript and no challenge effects committed to the notebook or forest state. A win reveals **Continue story**, which commits that choice exactly once and resumes the newer narrative. The site's Sound toggle also controls game effects. Story restart disposes the active game and returns to name entry without replaying the opening film.
+
+Only the minigame modules and styles were imported: `dist/guardian-arcade-model.js`, `guardian-arcade-art.js`, `guardian-arcade.js`, `guardian-games.js`, and their two CSS files. The archive's older story, portraits, engine and separate environmental animations were not substituted. The latest story, Hayate reveal, exaggerated fire/ashen sky, current artwork, Studio edits and opening video remain. The existing partial-restoration timeline still runs after its story explanation is read.
+
 ### Extended rivalry edition — December 1
 
 The story now contains 124 reachable dialogue nodes. A complete path includes 85–102 spoken turns and approximately 4,174–5,008 words, around five times the previous edition. New scenes deepen the player's bitter rivalry with Hayate and react to protective or harmful choices without changing their effects. Hayate's true name remains hidden until the shared reveal scene.
@@ -38,6 +55,8 @@ Children do not handle smouldering cigarettes or fight fires. They alert Ranger 
 ## Verification
 
 The extended story graph is checked across all 48 paths for cycles, missing links, unreachable scenes, five decisions per playthrough, the name reveal, all three endings, cumulative state, conditional ignition, and incomplete recovery. This edition is validated with source inspection, JavaScript syntax checks, pagination tests, HTTP readiness, and a read-only integration audit, not a new browser certification.
+
+`node verify-arcade.cjs` retains the archive's checks for objective gates, hazard timing, checkpoints, raft motion, mud and eight sound cues. `node verify-minigames.cjs` checks the actual water-puzzle solution, the real arcade runtime's completion/disposal path with simulated completed gates, retry/Back/restart, transcript and state isolation, paginated replies, shared sound cleanup, no forced minigame scrolling, script order and all 48 story paths through the new bridge. Its DOM/RAF stubs are not a browser rendering test or an end-to-end platformer playtest.
 
 ## Player portrait
 

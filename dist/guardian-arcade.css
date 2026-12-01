@@ -1,0 +1,54 @@
+.guardian-game:has(.arcade-field) {
+  background: linear-gradient(160deg,#1d4537,#122a20);
+}
+.arcade-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  color: #f7e5a5;
+  font: 700 13px/1.35 "IBM Plex Mono", ui-monospace, monospace;
+}
+.arcade-hud span { color: #e5edc6; }
+.arcade-field { background: #0d2a25; }
+.arcade-field:focus-within { outline: 2px solid #ffe197; outline-offset: 2px; }
+.arcade-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  outline: 0;
+}
+.arcade-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.arcade-control-group { display: flex; gap: 7px; }
+.arcade-key {
+  min-width: 48px;
+  font-weight: 800;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.arcade-key[data-held] {
+  background: #e6e5a2;
+  color: #193c2d;
+}
+.arcade-keys {
+  margin: 0;
+  color: #e5edc6;
+  font-size: 13px;
+  line-height: 1.4;
+}
+@media (pointer: coarse) {
+  .arcade-key { min-width: 52px; min-height: 52px; }
+}
+@media (max-width: 340px) {
+  .arcade-controls { gap: 5px; }
+  .arcade-control-group { gap: 4px; }
+  .arcade-key { min-width: 44px; padding-inline: 6px; }
+}

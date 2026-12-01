@@ -1,0 +1,95 @@
+.guardian-game {
+  position: absolute;
+  z-index: 46;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(160deg,#11382cee,#122a20f5);
+  color: #fcf8e5;
+  padding: clamp(14px,3vw,26px);
+}
+.guardian-game header { display: block; padding: 0; border: 0; }
+.guardian-game h3 { font-size: clamp(24px,3vw,34px); color: #f6e4a0; }
+.guardian-game h3:focus { outline: none; }
+.guardian-game-instructions, .guardian-game-status {
+  margin: 6px 0 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.guardian-game-status { min-height: 1.4em; color: #e7edb6; }
+.guardian-board { display: grid; gap: 9px; }
+.play-field {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #adbe7e70;
+  border-radius: 12px;
+  box-shadow: 0 5px 16px #091c176e, inset 0 0 20px #10261755;
+}
+.play-control, .guardian-actions button {
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid #a7c28778;
+  border-radius: 8px;
+  background: #254838;
+  color: #f5f6de;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.play-control:hover, .guardian-actions button:hover { background: #3c6549; }
+.play-control[aria-pressed=true], .play-control:disabled { background: #cde19e; color: #223d2e; font-weight: 700; }
+.play-control:disabled { cursor: default; opacity: .7; }
+.guardian-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.guardian-actions #guardian-game-continue { background: #e8d48a; color: #233528; font-weight: 800; }
+.guardian-game button:focus-visible { outline: 3px solid #ffe08b; outline-offset: 3px; z-index: 4; }
+.guardian-game.challenge-won .play-field { border-color: #f5dc83; box-shadow: 0 0 0 2px #e7ca646b, 0 5px 22px #091c1770; }
+.field-meter { display: flex; gap: 12px; align-items: center; color: #e8edc1; }
+.field-track { height: 7px; border-radius: 8px; background: #e3ebc136; overflow: hidden; flex: 1; }
+.field-track span { display: block; height: 100%; background: linear-gradient(90deg,#a5d182,#efd783); transition: width .35s ease; }
+.field-count { white-space: nowrap; font-size: 14px; font-weight: 600; }
+.field-icon { display: grid; place-items: center; line-height: 1; font-size: clamp(22px,4vw,34px); }
+.field-label { display: block; font-size: 13px; line-height: 1.1; font-weight: 700; text-wrap: balance; }
+.channel-field { display: grid; justify-items: center; padding: 9px; background: #253f36; }
+.channel-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; width: min(100%,295px); }
+.channel-tile, .channel-reeds {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-width: 0;
+  min-height: 62px;
+  border: 1px solid #a09b6b;
+  border-radius: 7px;
+  color: #f8efd1;
+  background: #71533c;
+  overflow: hidden;
+}
+button.channel-tile { cursor: pointer; }
+button.channel-tile:hover { background: #8b6a49; }
+.channel-reeds { background: #304e3d; border-color: #5e7653; font-size: 26px; color: #75945e; }
+.channel-arm, .channel-core { position: absolute; background: #ad8d6b; box-shadow: inset 0 0 0 2px #674a36; }
+.channel-north { inset: 0 39% 50%; }
+.channel-east { inset: 39% 0 39% 50%; }
+.channel-south { inset: 50% 39% 0; }
+.channel-west { inset: 39% 50% 39% 0; }
+.channel-core { inset: 39%; box-shadow: none; border-radius: 4px; }
+.channel-tile[data-wet=true] :is(.channel-arm,.channel-core) { background: #91e2ce; box-shadow: 0 0 9px #8cdecaa0; }
+.channel-tile[data-wet=true] .channel-core { box-shadow: none; }
+.channel-tile .field-icon, .channel-tile .field-label { position: relative; text-shadow: 0 1px 3px #102319,0 0 5px #102319; }
+.channel-tile .field-icon { font-size: 19px; }
+.channel-turn { position: absolute; right: 4px; bottom: 2px; color: #f5e6b2; font-size: 15px; }
+.channel-tile.pool-full { background: #3e8981; border-color: #a0e4bf; animation: wet-glow .38s ease-out; }
+@keyframes wet-glow { from { filter: brightness(.86); } to { filter: brightness(1.17); } }
+@media (max-width: 640px) {
+  .visual-stage:has(.guardian-game:not([hidden])) { height: auto; }
+  .guardian-game { position: relative; min-height: 435px; }
+}
+@media (max-width: 360px) {
+  .guardian-game { padding: 13px 8px; }
+  .field-label { font-size: 12px; }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .guardian-game *, .guardian-game *::after { animation: none !important; transition: none !important; }
+}

@@ -5,6 +5,7 @@ function revealIfHidden(el){if(!el)return;const top=el.getBoundingClientRect().t
 const $=id=>document.getElementById(id);
 const originalStory=structuredClone(window.FOREST_STORY);
 let story=structuredClone(originalStory),state=ForestModel.initial(),currentId=null,currentNode=null,pending=null,player='Guardian',history=[],journal=[],typingTimer=null,recoveryTimer=null,typing=false,fullLine='',letter=0,visits=0,audio=null,muted=false,speed=20,activeVoices=new Set();
+let pendingChallenge=null;
 try {
   muted = localStorage.getItem('fg-muted') === 'true';
   const savedSpeed = localStorage.getItem('fg-text-speed');
@@ -21,6 +22,7 @@ $('speed').value=String(speed);
 function announce(text){$('story-status').textContent=text;}
 function stopVoices(){for(const v of activeVoices){try{v.stop();}catch{}}activeVoices.clear();}
 function unlockAudio(){if(muted)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{$('audio-status').textContent='Dialogue sound is unavailable in this browser. The story works without it.';}}
+function playArcadeSound(name){if(muted||!audio||audio.state!=='running'||document.hidden)return;try{GuardianArcade.playSound(audio,name,activeVoices);}catch{}}
 function blip(char,speaker){if(muted||!audio||audio.state!=='running'||document.hidden||!/[a-z]/i.test(char))return;try{const now=audio.currentTime,o=audio.createOscillator(),g=audio.createGain(),f=audio.createBiquadFilter();o.type='triangle';const pitch=story.characters[speaker]?.pitch||430;o.frequency.setValueAtTime(pitch*(.84+(char.charCodeAt(0)%9)*.045),now);o.frequency.exponentialRampToValueAtTime(pitch*.85,now+.055);f.type='lowpass';f.frequency.value=1500;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.035,now+.008);g.gain.exponentialRampToValueAtTime(.001,now+.065);o.connect(f);f.connect(g);g.connect(audio.destination);activeVoices.add(o);o.onended=()=>{activeVoices.delete(o);o.disconnect();f.disconnect();g.disconnect();};o.start(now);o.stop(now+.07);}catch{}}
 function soundLabel(){$('sound').textContent=muted?'Sound off ♫':'Sound on ♪';$('sound').setAttribute('aria-pressed',String(!muted));}
 $('sound').onclick=()=>{muted=!muted;stopVoices();if(!muted)unlockAudio();soundLabel();try{localStorage.setItem('fg-muted',muted);}catch{}};
@@ -40,15 +42,71 @@ function bubbleArt(kind){if(kind==='neutral')return '';const source=kind==='vill
 function splitPages(){const measure=$('text-measure');const height=measure.clientHeight;pages=ForestDialogue.paginate(fullLine,text=>{measure.textContent=text;return measure.scrollHeight<=height+1;});measure.textContent='';}
 function renderLine(node,{recordLine=true}={}){clearTimeout(reflowTimer);clearTyping();currentNode=node;visits++;recoveryStarted=false;const c=story.characters[node.speaker];renderActors();$('dialogue').dataset.theme=c.bubble||'neutral';$('bubble-art').innerHTML=bubbleArt(c.bubble||'neutral');if(node.reveal)revealed.add(node.reveal);$('speaker-name').textContent=node.speaker==='you'?player:speakerName(node.speaker);$('speaker-role').textContent=c.role;$('line-count').textContent='';$('chapter-label').textContent='CHAPTER '+(node.chapter+1)+' / 5';$('chapter-title').textContent=story.chapters[node.chapter];$('dialogue').hidden=false;$('choices').replaceChildren();$('choices').hidden=true;document.querySelector('.visual-stage').classList.remove('choosing');fullLine=lineText(node);pageIndex=0;splitPages();if(recordLine)record($('speaker-name').textContent,fullLine);updateWorld();renderPage();}
 function renderPage(){clearTyping();$('choices').replaceChildren();$('choices').hidden=true;document.querySelector('.visual-stage').classList.remove('choosing');$('continue').hidden=false;$('continue').disabled=false;$('continue').textContent='Show full text';$('page-count').textContent=pages.length>1?'Page '+(pageIndex+1)+' of '+pages.length:'';$('dialogue-hint').textContent='Read at your pace.';$('typed-text').textContent='';$('accessible-text').textContent=pages[pageIndex];letter=0;if(speed===0||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishLine();return;}typing=true;activeSlot().classList.add('talking');typingTimer=setInterval(()=>{if(document.hidden)return;letter=Math.min(pages[pageIndex].length,letter+1);$('typed-text').textContent=pages[pageIndex].slice(0,letter);if(letter%3===0)blip(pages[pageIndex][letter-1],currentNode.speaker);if(letter>=pages[pageIndex].length)finishLine();},speed);}
-function finishLine(){const focused=document.activeElement===$('continue');clearTyping();$('typed-text').textContent=pages[pageIndex];$('continue').textContent='Continue';if(pageIndex<pages.length-1){$('continue').textContent='Next page';return;}if(currentNode.choices){$('choices').replaceChildren();$('continue').hidden=true;$('choices').hidden=false;document.querySelector('.visual-stage').classList.add('choosing');$('dialogue-hint').textContent='Choose what happens next.';for(const choice of currentNode.choices){const b=document.createElement('button');b.textContent=choice.label;b.onclick=()=>choose(choice);$('choices').append(b);}if(focused)$('choices').querySelector('button')?.focus({preventScroll:true});}else if(currentNode.recovery&&state.recovery<1){$('continue').disabled=true;$('continue').textContent='Restoring…';$('dialogue-hint').textContent='A compressed timeline. Real restoration takes years.';if(!recoveryStarted){recoveryStarted=true;startRecovery();}}else if(currentNode.next==='ending')$('continue').textContent='See your ending';else if(pending)$('continue').textContent='See what happens';}
-function enter(id){if(id==='ending'){showEnding();return;}currentId=id;pending=null;const node=story.nodes[id];if(!node)throw Error('Missing story node: '+id);$('restoration-progress').hidden=true;renderLine(node);announce('Chapter '+(node.chapter+1)+': '+story.chapters[node.chapter]+'. '+speakerName(node.speaker)+' is speaking.');}
-function choose(choice){if(!currentNode.choices)return;unlockAudio();const chapter=currentNode.chapter;state=ForestModel.choose(state,choice);journal.push(choice.journal);$('decision-log').replaceChildren(...journal.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));pending=choice.next;renderLine({chapter,speaker:'you',partner:choice.partner||currentNode.choicePartner,text:choice.say});$('continue').focus({preventScroll:true});announce('Decision recorded. Continue to discover its consequences.');}
-function next(){unlockAudio();if(typing){finishLine();return;}if(pageIndex<pages.length-1){pageIndex++;renderPage();return;}if(recoveryTimer)return;const id=pending||currentNode.next;if(id)enter(id);}
+function finishLine(){const focused=document.activeElement===$('continue');clearTyping();$('typed-text').textContent=pages[pageIndex];$('continue').textContent='Continue';if(pageIndex<pages.length-1){$('continue').textContent='Next page';return;}if(currentNode.choices){$('choices').replaceChildren();$('continue').hidden=true;$('choices').hidden=false;document.querySelector('.visual-stage').classList.add('choosing');$('dialogue-hint').textContent='Choose what happens next.';for(const choice of currentNode.choices){const b=document.createElement('button');b.textContent=choice.label;b.onclick=()=>choose(choice);$('choices').append(b);}if(focused)$('choices').querySelector('button')?.focus({preventScroll:true});}else if(currentNode.recovery&&state.recovery<1){$('continue').disabled=true;$('continue').textContent='Restoring…';$('dialogue-hint').textContent='A compressed timeline. Real restoration takes years.';if(!recoveryStarted){recoveryStarted=true;startRecovery();}}else if(currentNode.next==='ending')$('continue').textContent='See your ending';else if(pendingChallenge)$('continue').textContent='Start minigame';else if(pending)$('continue').textContent='See what happens';}
+function enter(id){GuardianGames.cancel();pendingChallenge=null;if(id==='ending'){showEnding();return;}currentId=id;pending=null;const node=story.nodes[id];if(!node)throw Error('Missing story node: '+id);$('restoration-progress').hidden=true;renderLine(node);announce('Chapter '+(node.chapter+1)+': '+story.chapters[node.chapter]+'. '+speakerName(node.speaker)+' is speaking.');}
+function recordChoice(choice){
+  state=ForestModel.choose(state,choice);
+  journal.push(choice.journal);
+  $('decision-log').replaceChildren(...journal.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+}
+function completeChallenge(){
+  const challenge=pendingChallenge;
+  if(!challenge)return;
+  pendingChallenge=null;
+  recordChoice(challenge.choice);
+  enter(challenge.choice.next);
+  $('continue').focus({preventScroll:true});
+}
+function returnToChoice(){
+  const challenge=pendingChallenge;
+  if(!challenge)return;
+  pendingChallenge=null;
+  pending=null;
+  currentId=challenge.id;
+  lastPartner=challenge.partner;
+  history.length=challenge.historyLength;
+  while($('transcript-lines').children.length>history.length)$('transcript-lines').lastElementChild.remove();
+  renderLine(challenge.node,{recordLine:false});
+  pageIndex=pages.length-1;
+  renderPage();
+  finishLine();
+  $('choices').querySelector('button')?.focus({preventScroll:true});
+  announce('Back at your decision. No challenge effects or abandoned reply were recorded.');
+}
+function choose(choice){
+  if(GuardianGames.active||!currentNode.choices||typing||pageIndex<pages.length-1)return;
+  unlockAudio();
+  const node=currentNode;
+  if(GuardianGames.supports(choice.next)){
+    pendingChallenge={choice,id:currentId,node,partner:lastPartner,historyLength:history.length};
+  }else recordChoice(choice);
+  pending=choice.next;
+  renderLine({chapter:node.chapter,speaker:'you',partner:choice.partner||node.choicePartner,text:choice.say});
+  $('continue').focus({preventScroll:true});
+  announce(pendingChallenge?'Read your reply, then complete the minigame to carry out this choice.':'Decision recorded. Continue to discover its consequences.');
+}
+function next(){
+  if(GuardianGames.active)return;
+  unlockAudio();
+  if(typing){finishLine();return;}
+  if(pageIndex<pages.length-1){pageIndex++;renderPage();return;}
+  if(recoveryTimer)return;
+  if(pendingChallenge){
+    clearTyping();
+    document.querySelector('.visual-stage').classList.remove('choosing');
+    if(GuardianGames.show(pendingChallenge.choice.next,completeChallenge,returnToChoice,playArcadeSound,stopVoices)){
+      announce('Minigame started. Complete its objectives, restart the challenge, or go back to choose again.');
+    }else completeChallenge();
+    return;
+  }
+  const id=pending||currentNode.next;
+  if(id)enter(id);
+}
 $('continue').onclick=next;
 function startRecovery(){clearRecovery();$('restoration-progress').hidden=false;state.recovery=0;const start=Date.now();const duration=story.recoverySeconds*1000;const lines=['First: protect surviving habitat and stop the damaging practices.','Then: specialists restore water levels and native vegetation where needed.','Over time: some life returns. Where damage occurred, lost peat and mature habitat remain missing.'];let stage=-1;function tick(){state.recovery=Math.min(1,(Date.now()-start)/duration);$('recovery-fill').style.width=state.recovery*100+'%';const i=Math.min(2,Math.floor(state.recovery*3));$('restoration-caption').textContent=lines[i];$('dialogue-hint').textContent=['1 / 3 · Protect habitat','2 / 3 · Restore water and native plants','3 / 3 · Life returns slowly'][i];if(i!==stage){announce(lines[i]);stage=i;}updateWorld();if(state.recovery===1){clearRecovery();if(!typing){$('continue').disabled=false;$('continue').textContent='Continue';}$('dialogue-hint').textContent='Recovery remains partial.';announce('Restoration timeline complete. Recovery is partial wherever damage occurred.');}}tick();recoveryTimer=setInterval(tick,120);}
 function begin(){if(!$('opening-overlay').hidden)return;unlockAudio();player=$('player-name').value.trim()||'Guardian';$('welcome-overlay').hidden=true;$('ending').hidden=true;enter('arrival');revealIfHidden(document.querySelector('.visual-stage'));$('continue').focus({preventScroll:true});}
 $('begin').onclick=begin;$('player-name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();begin();}};
-function restart(){revealed.clear();clearTyping();clearRecovery();state=ForestModel.initial();currentId=null;currentNode=null;pending=null;history=[];journal=[];visits=0;$('decision-log').innerHTML='<li class="empty-note">Your decisions will appear here. Earlier choices can change later events.</li>';$('transcript-lines').replaceChildren();$('transcript').open=false;$('dialogue').hidden=true;$('ending').hidden=true;$('character').hidden=true;$('player-character').hidden=true;$('choices').hidden=true;lastPartner='maya';pages=[];pageIndex=0;recoveryStarted=false;document.querySelector('.visual-stage').classList.remove('choosing');$('welcome-overlay').hidden=false;$('restoration-progress').hidden=true;$('reflection-answer').value='';$('chapter-label').textContent='PROLOGUE';$('chapter-title').textContent='Your story begins here.';updateWorld();revealIfHidden($('adventure'));$('player-name').focus({preventScroll:true});announce('A fresh story. Try a different path.');}
+function restart(){GuardianGames.cancel();pendingChallenge=null;revealed.clear();clearTyping();clearRecovery();state=ForestModel.initial();currentId=null;currentNode=null;pending=null;history=[];journal=[];visits=0;$('decision-log').innerHTML='<li class="empty-note">Your decisions will appear here. Earlier choices can change later events.</li>';$('transcript-lines').replaceChildren();$('transcript').open=false;$('dialogue').hidden=true;$('ending').hidden=true;$('character').hidden=true;$('player-character').hidden=true;$('choices').hidden=true;lastPartner='maya';pages=[];pageIndex=0;recoveryStarted=false;document.querySelector('.visual-stage').classList.remove('choosing');$('welcome-overlay').hidden=false;$('restoration-progress').hidden=true;$('reflection-answer').value='';$('chapter-label').textContent='PROLOGUE';$('chapter-title').textContent='Your story begins here.';updateWorld();revealIfHidden($('adventure'));$('player-name').focus({preventScroll:true});announce('A fresh story. Try a different path.');}
 for(const id of ['restart','play-again'])$(id).onclick=()=>{if(!currentId)return;$('restart-dialog').showModal();};$('cancel-restart').onclick=()=>$('restart-dialog').close();$('confirm-restart').onclick=()=>{$('restart-dialog').close();restart();};
 function showEnding(){clearTyping();$('choices').hidden=true;document.querySelector('.visual-stage').classList.remove('choosing');$('dialogue').hidden=true;$('ending').hidden=false;const kind=ForestModel.ending(state);const endings={protected:['ENDING 1 / THE FOREST KEPT WHOLE','A home still standing.','You prevented the damage before it happened, then supported lasting protection. Pip still has his lookout. The strongest restoration story is sometimes the one that never needs to begin.'],restoring:['ENDING 2 / A PROMISE TAKING ROOT','Some life returns.','The forest carries the consequences of your choices. By addressing the causes, you helped it begin to recover. Young plants and returning water offer hope, but lost peat and mature habitat are not instantly replaced.'],unfinished:['ENDING 3 / THE WORK LEFT UNDONE','A green promise is not enough.','Planting a few trees did not address the causes. Some of your earlier choices may have protected habitat, but harmful practices still threaten its future. The next chapter needs prevention and sustained care.']};const [kicker,title,text]=endings[kind];$('ending-kicker').textContent=kicker;$('ending-title').textContent=title;$('ending-text').textContent=text;$('chapter-label').textContent='EPILOGUE';$('chapter-title').textContent='The forest remembers your choices.';const facts=[`Your path: ${journal.length} decisions · Biodiversity ${ForestModel.score(state,story)} / 100 (illustrative).`,state.fire?'Your earlier clearing or drainage left drier fuel. Ignoring the ember led to fire in this story.':state.ignored?'The ember did not ignite the damp vegetation this time. This outcome is not a guarantee in real life.':'You alerted Maya about the ember and prevented the ignition risk.', 'Be a Guardian outside the story: leave no litter, stay on marked trails, and join supervised conservation activities. Support protection of existing forests and expert-led restoration.'];$('ending-facts').replaceChildren(...facts.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));$('ending').focus({preventScroll:true});revealIfHidden($('ending'));announce(title+' '+text);}
 $('read-transcript').onclick=()=>{$('transcript').open=true;revealIfHidden($('transcript'));};
