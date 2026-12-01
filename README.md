@@ -4,9 +4,17 @@ Suzanna's Codefest prototype is now a branching visual novel about SDG 15, with 
 
 ## Play
 
-Serve dist/ with any static web server, or open dist/index.html. There is no build step or dependency installation. Enter a player name, read character dialogue, and make five decisions through five chapters. There are 32 paths and three endings. The notebook records the current journey; progress and reflections last for the page visit.
+Serve dist/ with any static web server, or open dist/index.html. There is no build step or dependency installation. Enter a player name, read character dialogue, and make five decisions through five chapters. There are 48 paths and three endings. The notebook records the current journey; progress and reflections last for the page visit.
 
 Original synthesized voice-like sounds follow the letter-by-letter dialogue. Audio begins only after a user gesture. Mute and text speed preferences persist in this browser. Instant text and reduced-motion preferences skip typing animation. No Nintendo audio or assets are used.
+
+### Extended rivalry edition — December 1
+
+The story now contains 124 reachable dialogue nodes. A complete path includes 85–102 spoken turns and approximately 4,174–5,008 words, around five times the previous edition. New scenes deepen the player's bitter rivalry with Hayate and react to protective or harmful choices without changing their effects. Hayate's true name remains hidden until the shared reveal scene.
+
+Pip is frightened and ineffectual: he freezes, drops things, confuses routes, and depends on the others. Maya speaks in quick, anxious bursts and is visibly scared, but still directs everyone to stay safe and seek appropriate adult or trained help. The player remains angry without turning the forest's protection into a physical revenge plot.
+
+The existing artwork, exaggerated slash-and-burn fire, muted post-burn sky, five decisions, recovery duration, partial recovery rules and three endings remain in place. Text still paginates within the existing dialogue box; longer scenes do not depend on a taller box.
 
 ## Edit
 
@@ -16,6 +24,8 @@ Original synthesized voice-like sounds follow the letter-by-letter dialogue. Aud
 - dist/forest-art.js contains the original animated SVG forest. styles.css provides the base theme; novel.css provides the visual novel layout.
 
 Use Suzanna's studio in the footer to edit any dialogue line or branch variant and the recovery duration. Save each edited line before selecting another. Export the saved script as story.js to replace dist/story.js and republish. Creator edits stay in browser storage, separate from the earlier simulation's settings. Current dialogue stays unchanged; edits appear the next time that line plays. Synthesized sound is a narration placeholder; recorded media may be added later.
+
+`dist/story-edits.js` migrates saves from the immediately preceding edition without losing genuine customized lines. Old unchanged defaults are no longer reapplied over the rewrite. Current saves contain only actual differences from this edition, including custom branch text and recovery duration; sound and speed preferences are unchanged.
 
 ## Story and educational model
 
@@ -27,7 +37,7 @@ Children do not handle smouldering cigarettes or fight fires. They alert Ranger 
 
 ## Verification
 
-The story graph has been checked across all 48 paths for valid transitions, five decisions per playthrough, all three endings, cumulative state, conditional ignition, and incomplete recovery. Browser checks cover dialogue reveal and skip, voice controls, persistent consequences, recovery gating, endings, responsive layout, restart, and creator editing.
+The extended story graph is checked across all 48 paths for cycles, missing links, unreachable scenes, five decisions per playthrough, the name reveal, all three endings, cumulative state, conditional ignition, and incomplete recovery. This edition is validated with source inspection, JavaScript syntax checks, pagination tests, HTTP readiness, and a read-only integration audit, not a new browser certification.
 
 ## Player portrait
 
@@ -45,4 +55,4 @@ Character settings in dist/story.js now support bubble ('hero', 'villain', or 'n
 
 Dialogue is measured and paginated to fit the foreground box. Pages do not create extra transcript records or advance the story graph. Choices appear only after the final page. Recovery begins after its explanation is read and blocks progression until complete. Resizing preserves the reader's approximate position without duplicating the transcript. Full unpaginated lines remain in the dialogue history and creator editor.
 
-Checks: node verify-story.cjs covers all 48 story paths. node verify-dialogue.cjs covers 96 pagination cases plus long words, Unicode, asset references, and pose defaults.
+Checks: `node verify-story.cjs` covers all 48 story paths. `node verify-dialogue.cjs` covers 596 pagination cases, including player choice replies, plus long words, Unicode, all four characters' asset references, and pose defaults. `node verify-studio.cjs` checks legacy migration, preserved custom edits, branch text, recovery duration, difference-only saves, and malformed storage handling.

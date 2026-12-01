@@ -23,3 +23,17 @@ The website is served directly from dist/. The static publication declaration us
 A new PNG was created as an exact horizontal mirror of the supplied transparent WebP; the original upload was not modified. The complete image is retained, and its alpha bounds are used only as the portrait’s render-time viewBox. The image is uploaded to project storage. Maya’s standing pose is used both while speaking and listening, retaining the existing cream-and-gold dialogue bubble and speaking animation.
 
 Verification passed: the mirror is pixel-exact and preserves RGBA transparency; Maya’s speaking and listening portrait calls use the new image; all story nodes, text, choices, rules, and other characters are unchanged. The supplied 32-path and 96-case verification scripts pass. Preview and its route manifest return HTTP 200, and project storage serves the exact mirrored PNG.
+
+## December 1 narrative revision
+
+- [x] Make the interaction between the player and Hayate even more intense and bitter, with sustained, personal rivalry exchanges rather than only short taunts. Preserve the hidden-name reveal and choice-dependent consequences.
+- [x] Make the story scenes much longer throughout the five chapters, adding meaningful dialogue beats and character reactions while preserving the five decisions, all 48 paths, pagination, recovery gating, and three endings.
+- [x] Make Pip much more helpless and ineffectual: he freezes, fumbles attempts to help, and relies on the player instead of functioning as a confident guide.
+- [x] Make Maya scared and energetic: quick, flustered dialogue and visible anxiety, while retaining clear instructions to stay safe and obtain appropriate expert help.
+- [x] Complete a read-only integration and narrative audit and fix confirmed issues. Include the delivered rewrite in the next checkpoint; keep publication separate.
+
+The extended edition has 124 reachable nodes, 85–102 dialogue turns and 4,174–5,008 words per playthrough, around five times the preceding edition. All 48 paths retain five decisions, all three endings and the name reveal. All choice effects, labels, journal records and endpoints, and all original portrait metadata, are preserved.
+
+The read-only audit confirmed meaningful character development and correct pagination, recovery gating, transcript, export and branch behavior. Its continuity findings were fixed for the all-protective path. The ember presentation now persists throughout the expanded pre-decision scene, and player choice responses face the relevant character. A preserving Studio migration prevents unchanged legacy defaults from replacing new dialogue while retaining genuine customizations and duration edits.
+
+Final checks: story graph, 596 pagination cases, all character assets, JavaScript syntax, legacy migration regression tests, complete legacy-default migration, HTTP 200 for the site and modified scripts, and clean whitespace checks. This edition has source/HTTP validation and a read-only integration audit; no new browser or audible-output certification is claimed.
