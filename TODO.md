@@ -37,3 +37,11 @@ The extended edition has 124 reachable nodes, 85–102 dialogue turns and 4,174�
 The read-only audit confirmed meaningful character development and correct pagination, recovery gating, transcript, export and branch behavior. Its continuity findings were fixed for the all-protective path. The ember presentation now persists throughout the expanded pre-decision scene, and player choice responses face the relevant character. A preserving Studio migration prevents unchanged legacy defaults from replacing new dialogue while retaining genuine customizations and duration edits.
 
 Final checks: story graph, 596 pagination cases, all character assets, JavaScript syntax, legacy migration regression tests, complete legacy-default migration, HTTP 200 for the site and modified scripts, and clean whitespace checks. This edition has source/HTTP validation and a read-only integration audit; no new browser or audible-output certification is claimed.
+
+## Opening cinematic
+
+- [x] Play the supplied NewForestGuardianmovie.mov as an opening video before the game starts. Preserve its full picture, duration and audio, using a browser-compatible format.
+- [x] Provide an explicit Play button for reliable sound playback, native video controls and a Skip intro option. Reveal the existing name/start screen when the video ends or is skipped; stop video audio and keep all story choices unchanged.
+- [x] Store the video durably in project storage, keep it out of Git, and keep the full 4:3 frame visible on desktop and mobile.
+
+The full 13.833-second, 960 × 720 clip is encoded as H.264 MP4 with unchanged copied AAC audio. FFmpeg full decode succeeds. Durable video and poster respond HTTP 200 through stable Preview; video bytes match the converted file exactly, and HTTP 206 byte-range requests support seeking. The no-browser opening-controller regressions pass for Play/Resume, natural end, Skip, errors, skip/play races, sound preferences and hidden-page pause. Existing 48-path, 596-case pagination and Studio migration tests still pass. A read-only integration review found no remaining issues. No new browser playback certification is claimed.

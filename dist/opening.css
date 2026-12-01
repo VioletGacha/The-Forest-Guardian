@@ -1,0 +1,44 @@
+/* Match the existing forest stage, without cropping the supplied 4:3 film. */
+.visual-stage .opening-overlay {
+  position: absolute;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: #10271f;
+  color: #f7f4df;
+  overflow-y: auto;
+}
+.visual-stage .opening-overlay[hidden] { display: none; }
+.opening-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.opening-heading h2 { margin: 4px 0 0; font-size: 24px; line-height: 1.25; color: inherit; }
+.opening-heading .eyebrow { font-size: 11px; color: #c6d6b4; }
+.opening-duration { color: #c6d6b4; font-size: 12px; white-space: nowrap; }
+.opening-overlay video {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  max-height: calc(100% - 170px);
+  aspect-ratio: 4 / 3;
+  flex: 0 1 auto;
+  object-fit: contain;
+  background: #060e0a;
+  border-radius: 10px;
+}
+.opening-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.opening-actions button { min-height: 44px; font-size: 15px; }
+.opening-actions .primary { background: #e4edba; color: #173e2c; border: 1px solid #c1d390; }
+.opening-actions .text-button { color: #f7f4df; border: 1px solid #8da28b; border-radius: 10px; padding: 10px 14px; }
+.opening-actions button:focus-visible { outline: 3px solid #efb340; outline-offset: 3px; }
+.opening-overlay #opening-status { margin: 0; color: #c6d6b4; font-size: 12px; line-height: 1.5; min-height: 36px; }
+@media (max-width: 640px) {
+  .visual-stage .opening-overlay { padding: 20px 14px; gap: 14px; }
+  .opening-heading h2 { font-size: 22px; }
+  .opening-duration { display: none; }
+  .opening-overlay video { max-height: calc(100% - 190px); }
+  .opening-actions { flex-wrap: wrap; }
+  .opening-actions button { font-size: 14px; }
+}

@@ -56,3 +56,11 @@ Character settings in dist/story.js now support bubble ('hero', 'villain', or 'n
 Dialogue is measured and paginated to fit the foreground box. Pages do not create extra transcript records or advance the story graph. Choices appear only after the final page. Recovery begins after its explanation is read and blocks progression until complete. Resizing preserves the reader's approximate position without duplicating the transcript. Full unpaginated lines remain in the dialogue history and creator editor.
 
 Checks: `node verify-story.cjs` covers all 48 story paths. `node verify-dialogue.cjs` covers 596 pagination cases, including player choice replies, plus long words, Unicode, all four characters' asset references, and pose defaults. `node verify-studio.cjs` checks legacy migration, preserved custom edits, branch text, recovery duration, difference-only saves, and malformed storage handling.
+
+## Opening film
+
+The supplied `NewForestGuardianmovie.mov` appears as a pre-game opening, before name entry. The full 13.833-second, 960 × 720 film is converted to H.264 MP4 with its original AAC audio copied unchanged. Its 4:3 picture uses `object-fit: contain`; no content is cropped. The original upload is not modified.
+
+Players press **Play opening film** for sound-enabled playback, use native video controls to pause/seek, or choose **Skip intro**. Finishing or skipping reveals the existing name/start screen, stops the video, releases its media source and focuses name entry without forced scrolling. Story progress does not start during the film. A new page load shows the opening again; restarting a played story returns directly to name entry. Playback/network failures retain the Skip option.
+
+The video and poster live in project storage, not Git: `/manus-storage/public/forest-guardians-opening_567c87e9.mp4` and `/manus-storage/public/forest-guardians-opening-poster_3d5b1986.jpg`. `dist/opening.js` owns playback and completion; `dist/opening.css` owns the responsive screen. `node verify-opening.cjs` checks the pre-game gate, playback controls, completion, failure fallback, skip race, sound preference, hidden-page pause and markup wiring without a browser.
