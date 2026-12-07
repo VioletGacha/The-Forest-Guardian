@@ -10,7 +10,20 @@ const ForestCredits = (() => {
   const duration = 84000;
   let frame = null, previous = null, elapsed = 0, paused = false, finished = false;
   let beat = -1, options = null, closeCallback = null;
-  let jokeBlock = null;
+  let jokeBlock = null, travel = 0, lastPaint = null, castKey = '';
+  const actors = new Map();
+  // Every sentence gets its own distinct shot, rather than holding one scene for a whole line.
+  const props = [
+    ['WRONG WAY', 'GOOD SIDE →', 'BACKWARDS', 'EXIT →', 'NO DIRECTIONS', 'CUT!', 'DRAMATIC EXIT'],
+    ['CUE CARDS', 'LINE: HELLO', 'TREE!', 'HELLO', 'SCENERY LABEL', 'HELP!', 'CARDS DOWN', 'WHO AM I?', 'WAVE', 'AUDITION TAPE'],
+    ['SAFETY CHECK', 'EMERGENCY BANANA', 'PIP’S SNACK', 'PANIC RATIONS', 'SNACK SECURED', 'FIRST AID ≠ BANANA', 'FINE.', 'TINY SAFETY VEST'],
+    ['MOM QUIT?', 'FINE.', 'HAYATE × EVERY ROLE', 'DINNER!', 'TINY VILLAIN PORTION', 'DRAMATIC PAUSE', 'DINNER WINS', 'MIC ON', 'EXTRA RICE']
+  ];
+  const shots = window.FOREST_CREDITS.bloopers.flatMap((scene, sceneIndex) => {
+    let sceneShot = 0;
+    return scene.lines.flatMap(line => line.text.split(/(?<=[.!?])\s+(?=[A-Z])/u)
+      .filter(Boolean).map(text => ({scene, speaker: line.speaker, text, prop: props[sceneIndex][sceneShot++] || scene.prop})));
+  });
 
   function text(tag, className, value, parent) {
     const node = document.createElement(tag);
@@ -40,33 +53,37 @@ const ForestCredits = (() => {
   }
 
   function renderBeat(index) {
-    const scenes = window.FOREST_CREDITS.bloopers;
-    const total = scenes.reduce((sum, scene) => sum + scene.lines.length, 0);
-    index = Math.min(total - 1, Math.max(0, index));
+    index = Math.min(shots.length - 1, Math.max(0, index));
     if (index === beat) return;
     beat = index;
-    let sceneIndex = 0, lineIndex = index;
-    while (lineIndex >= scenes[sceneIndex].lines.length) lineIndex -= scenes[sceneIndex++].lines.length;
-    const scene = scenes[sceneIndex], line = scene.lines[lineIndex];
+    const {scene, speaker, text: sentence, prop} = shots[index];
     get('blooper-title').textContent = scene.title;
-    get('blooper-take').textContent = 'OUTTAKE ' + (sceneIndex + 1) + ' / ' + scenes.length;
+    get('blooper-take').textContent = 'SHOT ' + (index + 1) + ' / ' + shots.length;
     const stage = get('blooper-stage');
     stage.dataset.kind = scene.kind;
-    stage.dataset.beat = String(lineIndex);
-    get('blooper-prop').textContent = scene.prop;
-    const cast = get('blooper-cast');
-    cast.replaceChildren();
-    for (const id of scene.cast) {
-      const actor = text('div', 'blooper-actor', '', cast);
-      actor.dataset.who = id;
-      actor.classList.toggle('speaking', line.speaker === id);
-      // Portrait HTML is produced solely by the existing trusted portrait renderer.
-      actor.innerHTML = options.renderPortrait(id);
-      actor.setAttribute('aria-hidden', 'true');
+    stage.dataset.beat = String(index);
+    stage.dataset.shot = String(index % 4);
+    get('blooper-prop').textContent = prop;
+    const key = scene.cast.join(',');
+    if (key !== castKey) {
+      get('blooper-cast').replaceChildren(...scene.cast.map(id => {
+        if (!actors.has(id)) {
+          const actor = document.createElement('div');
+          actor.className = 'blooper-actor';
+          actor.dataset.who = id;
+          actor.innerHTML = options.renderPortrait(id);
+          actor.setAttribute('aria-hidden', 'true');
+          actors.set(id, actor);
+        }
+        return actors.get(id);
+      }));
+      castKey = key;
     }
+    for (const id of scene.cast) actors.get(id).classList.toggle('speaking', speaker === id);
     const names = {careless: 'HAYATE', you: options.playerName || 'Y/N (you!)', maya: 'RANGER MAYA', pip: 'PIP', crew: 'OFF CAMERA'};
-    get('blooper-speaker').textContent = names[line.speaker];
-    get('blooper-line').textContent = line.text.replaceAll('{name}', options.playerName || 'Guardian');
+    get('blooper-speaker').textContent = names[speaker];
+    get('blooper-line').textContent = sentence.replaceAll('{name}', options.playerName || 'Guardian');
+    ForestTransitions.revealTarget(stage);
   }
 
   function setLabels() {
@@ -81,26 +98,32 @@ const ForestCredits = (() => {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
     previous = null;
+    lastPaint = null;
   }
 
   function schedule() {
     if (screen.open && !paused && !finished && !document.hidden && frame === null) frame = requestAnimationFrame(tick);
   }
 
-  function targetScroll() {
+  function measureCredits() {
+    if (!screen.open) return;
     const maximum = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
-    return Math.min(maximum, Math.max(0, jokeBlock.offsetTop - 12));
+    travel = Math.min(maximum, Math.max(0, jokeBlock.offsetTop - 12));
   }
+  function targetScroll() { return travel; }
 
   function tick(now) {
     frame = null;
     if (!screen.open || paused || finished || document.hidden) { previous = null; return; }
     if (previous !== null) elapsed = Math.min(duration, elapsed + Math.max(0, Math.min(100, now - previous)));
     previous = now;
-    viewport.scrollTop = elapsed / duration * targetScroll();
-    get('credits-progress').style.width = (elapsed / duration * 100) + '%';
-    const total = window.FOREST_CREDITS.bloopers.reduce((sum, scene) => sum + scene.lines.length, 0);
-    renderBeat(Math.floor(elapsed / (duration / total)));
+    // Cap DOM writes at 30fps; geometry and sentence lists are not recalculated per frame.
+    if (lastPaint === null || now - lastPaint >= 33 || elapsed === duration) {
+      lastPaint = now;
+      viewport.scrollTop = elapsed / duration * travel;
+      get('credits-progress').style.width = (elapsed / duration * 100) + '%';
+      renderBeat(Math.floor(elapsed / (duration / shots.length)));
+    }
     if (elapsed === duration) {
       finished = true;
       status.textContent = 'That’s a wrap! The final joke is on screen. Replay the credits or return to your ending.';
@@ -122,10 +145,12 @@ const ForestCredits = (() => {
   function replay() {
     if (!screen.open) return;
     stopFrame();
+    ForestMusic.setMode('credits', true);
     elapsed = 0; beat = -1; finished = false; paused = motion.matches;
     screen.classList.toggle('credits-reduced', motion.matches);
     viewport.scrollTop = 0;
     get('credits-progress').style.width = '0%';
+    measureCredits();
     renderBeat(0);
     status.textContent = paused ? 'Reduced-motion mode: scroll to read the credits and use Next blooper. Resume if you want the roll.' : 'Credits rolling. Stay for the outtakes!';
     setLabels();
@@ -135,6 +160,7 @@ const ForestCredits = (() => {
   function show(settings) {
     stopFrame();
     options = settings;
+    actors.clear(); castKey = '';
     closeCallback = settings.onClose;
     get('credits-ending-name').textContent = settings.endingTitle;
     buildRoll();
@@ -148,6 +174,8 @@ const ForestCredits = (() => {
     const callback = closeCallback;
     closeCallback = null;
     options = null;
+    actors.clear(); castKey = '';
+    ForestMusic.setMode('none');
     if (screen.open) screen.close();
     screen.classList.add('credits-paused');
     if (restoreFocus) callback?.();
@@ -158,8 +186,7 @@ const ForestCredits = (() => {
   get('credits-close').addEventListener('click', () => cancel());
   get('blooper-next').addEventListener('click', () => {
     setPaused(true);
-    const total = window.FOREST_CREDITS.bloopers.reduce((sum, scene) => sum + scene.lines.length, 0);
-    renderBeat((beat + 1) % total);
+    renderBeat((beat + 1) % shots.length);
   });
   screen.addEventListener('cancel', event => { event.preventDefault(); cancel(); });
   screen.addEventListener('close', () => { if (!screen.open) cancel(); });
@@ -175,7 +202,10 @@ const ForestCredits = (() => {
   motion.addEventListener?.('change', () => {
     if (!screen.open) return;
     screen.classList.toggle('credits-reduced', motion.matches);
+    measureCredits();
     if (motion.matches) setPaused(true);
   });
+  window.addEventListener?.('resize', measureCredits);
+  document.fonts?.ready.then(measureCredits);
   return {show, cancel, get active() { return screen.open; }};
 })();

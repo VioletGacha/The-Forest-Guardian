@@ -13,7 +13,7 @@ function setup({speed = '0', muted = 'true'} = {}) {
       this.tagName = tag.toUpperCase(); this.children = []; this.parentElement = null;
       this.dataset = {}; this.style = {}; this.attributes = {}; this.events = {};
       this.hidden = false; this.inert = false; this.disabled = false; this.value = '';
-      this.className = ''; this._text = ''; this._html = '';
+      this.className = ''; this._text = ''; this._html = ''; this.paused = true;
       this.classList = {
         add: (...names) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...names])].join(' '); },
         remove: (...names) => { this.className = this.className.split(/\s+/).filter(n => !names.includes(n)).join(' '); },
@@ -46,6 +46,8 @@ function setup({speed = '0', muted = 'true'} = {}) {
       for (let parent = this; parent; parent = parent.parentElement) if (parent.inert) return;
       this.onclick?.({target: this}); this.dispatch('click', {detail: 0});
     }
+    pause() { this.paused = true; }
+    play() { this.paused = false; return Promise.resolve(); }
     focus(options) { document.activeElement = this; this.focusOptions = options; }
     getBoundingClientRect() { return {top: 200}; }
     get offsetHeight() { return 60; }
@@ -98,7 +100,7 @@ function setup({speed = '0', muted = 'true'} = {}) {
     Date: class extends Date { static now() { return now; } },
     console, Blob, URL,
   });
-  for (const file of ['story.js', 'model.js', 'dialogue-pages.js', 'story-edits.js', 'guardian-arcade.js', 'guardian-games.js', 'credits-content.js', 'credits.js', 'novel.js']) {
+  for (const file of ['story.js', 'model.js', 'dialogue-pages.js', 'story-edits.js', 'guardian-arcade.js', 'guardian-games.js', 'scene-transitions.js', 'music.js', 'credits-content.js', 'credits.js', 'novel.js']) {
     vm.runInContext(source(file), context, {filename: file});
     for (const name of ['ForestModel', 'ForestDialogue', 'ForestStoryEdits']) if (window[name]) context[name] = window[name];
   }

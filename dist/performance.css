@@ -1,0 +1,85 @@
+/* Load last. Only the existing forest and world portraits are affected;
+ * no opening video, arcade canvas, credits, story timing, or new asset changes.
+ */
+
+/* Layout/style containment avoids propagating forest internals into the page.
+ * Deliberately NOT paint/size containment: retain the existing fire extent,
+ * stage clipping, SVG slice behavior, and portrait geometry exactly as authored.
+ */
+#forest-art {
+  contain: layout style;
+}
+
+/* One composited opacity fade above the scene; buttons remain interactive. */
+#scene-fader {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  background: #102d23;
+  opacity: 0;
+}
+
+/* The original smoke animates 16 circles INSIDE two Gaussian-blurred groups.
+ * Keep the soft smoke filter, fills, and scene-controlled opacity, but move each
+ * static group together. This avoids continually changing the blur's source
+ * geometry and gives engines a chance to reuse the group's filtered surface.
+ * Fire tongues, embers, full-scene shake, ash/red sky, and portraits stay intact.
+ */
+.forest-art .smoke circle,
+.forest-art .mega-fire .fire-smoke circle {
+  animation: none;
+}
+
+.forest-art .smoke,
+.forest-art .mega-fire .fire-smoke {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: forest-smoke-drift 6s ease-in-out infinite alternate;
+}
+
+.forest-art .mega-fire .fire-smoke {
+  animation-duration: 7s;
+  animation-delay: -3s;
+}
+
+/* Invisible effects must not keep their many animation timelines running. */
+.forest-art:not(.burn-damage):not(.cigarette-damage) :is(.smoke, .flame),
+.forest-art:not(.burn-damage):not(.cigarette-damage) :is(.smoke, .flame) *,
+.forest-art:not(.burn-damage) .mega-fire,
+.forest-art:not(.burn-damage) .mega-fire *,
+.forest-art:is(.novel-soot, .novel-recovering, .recovering) :is(.smoke, .flame, .mega-fire),
+.forest-art:is(.novel-soot, .novel-recovering, .recovering) :is(.smoke, .flame, .mega-fire) * {
+  animation-play-state: paused !important;
+}
+
+@keyframes forest-smoke-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-8px, -18px); }
+}
+
+/* Pause, never reset: CSS timelines resume from their existing position.
+ * The stage class survives updateWorld() replacing #forest-art.className.
+ * Do not target every stage descendant: the guardian minigame is in this stage
+ * too and must keep its own simulation and UI animation behavior.
+ */
+.visual-stage.forest-paused .forest-art,
+.visual-stage.forest-paused .forest-art *,
+.visual-stage.forest-paused .forest-art::before,
+.visual-stage.forest-paused .forest-art::after,
+.visual-stage.forest-paused .forest-art *::before,
+.visual-stage.forest-paused .forest-art *::after,
+.visual-stage.forest-paused > .character,
+.visual-stage.forest-paused > .character *,
+.visual-stage.forest-paused > .character::before,
+.visual-stage.forest-paused > .character::after {
+  animation-play-state: paused !important;
+}
+
+/* Preserve the site's accessibility policy despite this stylesheet loading last. */
+@media (prefers-reduced-motion: reduce) {
+  .forest-art .smoke,
+  .forest-art .mega-fire .fire-smoke {
+    animation: none !important;
+  }
+}
