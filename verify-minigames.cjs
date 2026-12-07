@@ -98,7 +98,7 @@ function setup({speed = '0', muted = 'true'} = {}) {
     Date: class extends Date { static now() { return now; } },
     console, Blob, URL,
   });
-  for (const file of ['story.js', 'model.js', 'dialogue-pages.js', 'story-edits.js', 'guardian-arcade.js', 'guardian-games.js', 'novel.js']) {
+  for (const file of ['story.js', 'model.js', 'dialogue-pages.js', 'story-edits.js', 'guardian-arcade.js', 'guardian-games.js', 'credits-content.js', 'credits.js', 'novel.js']) {
     vm.runInContext(source(file), context, {filename: file});
     for (const name of ['ForestModel', 'ForestDialogue', 'ForestStoryEdits']) if (window[name]) context[name] = window[name];
   }
@@ -226,6 +226,19 @@ for (let opening = 0; opening < 3; opening++) for (let mask = 0; mask < 16; mask
   assert.equal(decisions, 5); assert.equal(s.run('journal.length'), 5);
   assert(s.run("revealed.has('careless')"), 'Hayate reveal remains on every path');
   assert.equal(s.run('state.recovery'), recoveryStarted ? 1 : 0);
+  assert(s.run('ForestCredits.active'), 'Credits automatically appear on every ending');
+  const finalState = s.value('({state,journal,history})');
+  s.run('next()');
+  assert.deepEqual(s.value('({state,journal,history})'), finalState, 'Credits cannot advance or alter the finished story');
+  s.map['credits-close'].click();
+  assert(!s.run('ForestCredits.active'));
+  assert(!s.map.ending.hidden, 'Closing credits preserves the ending and reflection');
+  s.map['watch-credits'].click();
+  assert(s.run('ForestCredits.active'), 'Ending button replays credits');
+  assert.deepEqual(s.value('({state,journal,history})'), finalState, 'Replaying credits never changes the journey');
+  s.run('restart()');
+  assert(!s.run('ForestCredits.active'), 'Story restart closes active credits');
+  assert(!s.map['welcome-overlay'].hidden && s.map['opening-overlay'].hidden, 'Restart returns to name entry without replaying the film');
   assert.equal(s.frames.size, 0); assert.equal(s.intervals.size, 0); paths++;
 }
 assert.equal(paths, 48);

@@ -1,0 +1,114 @@
+/* Isolated post-story screen. Existing forest/ending layouts are unchanged. */
+#end-credits {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  padding: clamp(14px, 3vw, 36px);
+  background: #071f18;
+  color: #f7f1d9;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#end-credits:not([open]) { display: none; }
+#end-credits[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; }
+#end-credits::backdrop { background: #071f18; }
+#end-credits h2, #end-credits h3 { color: #f1dfa8; margin: 0; }
+.credits-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #c5d5a42b; }
+.credits-heading h2 { font: 500 clamp(23px, 3vw, 40px)/1.05 Georgia, serif; letter-spacing: -.8px; }
+.credits-heading .eyebrow { color: #b5c5a0; display: block; margin-bottom: 8px; }
+#credits-ending-name { max-width: 35%; font: 12px/1.5 ui-monospace, monospace; color: #b8cbaa; text-align: right; margin: 0; }
+.credits-body { min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: clamp(18px, 4vw, 64px); }
+.credits-outtakes { min-height: 0; display: flex; flex-direction: column; justify-content: start; overflow: auto; overscroll-behavior: contain; }
+.blooper-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.blooper-heading h3 { font: 500 clamp(17px, 2vw, 24px)/1.2 Georgia, serif; }
+#blooper-take { font: 10px/1.5 ui-monospace, monospace; color: #acbc97; white-space: nowrap; }
+#blooper-stage { position: relative; min-height: 160px; height: min(42vh, 340px); overflow: hidden; border: 1px solid #aec39d4d; border-radius: 14px; background: radial-gradient(ellipse at 50% 0, #244435, #0b2a20 65%); }
+#blooper-stage::after { content: 'NOT CANON · DEFINITELY NOT THE FIRST TAKE'; position: absolute; left: 14px; top: 12px; font: 8px/1.5 ui-monospace, monospace; color: #a9bb98; letter-spacing: 1px; }
+#blooper-cast { display: flex; justify-content: space-around; align-items: end; height: 100%; padding: 32px 16px 8px; box-sizing: border-box; }
+.blooper-actor { position: relative; height: 92%; width: 38%; transform-origin: bottom center; filter: brightness(.85); }
+.blooper-actor svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.blooper-actor.speaking { filter: brightness(1.08); animation: outtake-talk 650ms ease-in-out infinite alternate; }
+.blooper-actor[data-who=pip] { height: 55%; }
+#blooper-prop { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%) rotate(-8deg); padding: 8px 10px; border: 2px solid #cbb886; background: #e1d4aa; color: #263b2b; font: 700 9px/1.2 ui-monospace, monospace; box-shadow: 3px 4px 0 #0005; }
+#blooper-stage[data-kind=entrance] .blooper-actor[data-who=careless] { animation: outtake-entrance 2.4s ease-in-out infinite alternate; }
+#blooper-stage[data-kind=cards] #blooper-prop { animation: outtake-cards 2.6s ease-in-out infinite; }
+#blooper-stage[data-kind=checklist] #blooper-prop { background: #efcd62; border-radius: 22px 6px 22px 6px; animation: outtake-banana 2s ease-in-out infinite alternate; }
+#blooper-stage[data-kind=mic] #blooper-prop { background: #584050; color: #f9e8d3; border-color: #b3979e; }
+.blooper-dialogue { min-height: 102px; padding: 15px 2px 8px; }
+#blooper-speaker { display: block; font: 700 10px/1.4 ui-monospace, monospace; color: #d8c885; letter-spacing: 1px; }
+#blooper-line { margin: 7px 0 0; font-size: clamp(15px, 1.7vw, 20px); line-height: 1.45; text-wrap: pretty; }
+#end-credits #blooper-line, #end-credits .credits-final-joke p { color: #f7f1d9; }
+.blooper-footnote { margin: 8px 0 0; color: #99ac8d; font-size: 10px; line-height: 1.5; }
+#credits-viewport { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #68866c #0b2b21; border-left: 1px solid #c5d5a42b; padding-inline: clamp(12px, 3vw, 32px); }
+#credits-roll { position: relative; text-align: center; padding-inline: 3px; }
+.credits-spacer { height: min(35vh, 260px); }
+.credits-film-name { font: 700 clamp(20px, 2.4vw, 30px)/1.2 Georgia, serif; color: #f1dfa8; letter-spacing: 2px; margin: 0 0 14px; }
+.credits-film-subtitle { font-size: 12px; line-height: 1.5; color: #a7bc9d; margin: 0 0 52px; }
+.credits-entry { margin: 0 0 35px; }
+.credits-role { display: block; color: #a3ba98; font: 11px/1.5 ui-monospace, monospace; letter-spacing: 1px; }
+.credits-name { display: block; color: #f7efd1; margin-top: 5px; font: 500 clamp(17px, 2vw, 25px)/1.3 Georgia, serif; overflow-wrap: anywhere; }
+.credits-final-joke { margin: 54px 0 25px; border-top: 1px solid #b9c69d38; padding-top: 26px; }
+.credits-final-joke h3 { font: 500 22px/1.3 Georgia, serif; margin-bottom: 16px !important; }
+.credits-final-joke p { font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+.credits-thanks { white-space: pre-line; font: 10px/1.7 ui-monospace, monospace; color: #b5c9a7; letter-spacing: 1px; margin: 25px 0 0; }
+.credits-tail { height: 25vh; }
+.credits-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 12px 0 0; border-top: 1px solid #c5d5a42b; }
+#end-credits button { min-height: 44px; font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.3; border: 1px solid #a5bd8f66; border-radius: 8px; background: #1b3b2c; color: #f6edd0; padding: 10px 14px; cursor: pointer; }
+#end-credits #credits-close { background: #e2d4a0; color: #102e20; margin-left: auto; }
+#end-credits button:disabled { opacity: .65; cursor: default; }
+#end-credits button:hover:not(:disabled) { filter: brightness(1.15); }
+#end-credits button:focus-visible, #credits-viewport:focus-visible { outline: 2px solid #eed785; outline-offset: 3px; }
+#credits-status { color: #aebfa1; font-size: 10px; line-height: 1.5; margin: 0; flex: 1 1 220px; }
+.credits-progress-track { width: 100%; height: 2px; background: #4669475c; }
+#credits-progress { height: 100%; width: 0; background: #dbc782; }
+.credits-paused .blooper-actor, .credits-paused #blooper-prop { animation-play-state: paused !important; }
+.credits-reduced .credits-spacer { height: 12px; }
+.credits-reduced .blooper-actor, .credits-reduced #blooper-prop { animation: none !important; }
+@keyframes outtake-talk { to { transform: translateY(-4px) rotate(1deg); } }
+@keyframes outtake-entrance { from { transform: translateX(-18%) rotate(-5deg); } to { transform: translateX(12%) rotate(6deg); } }
+@keyframes outtake-cards { 0%, 20% { transform: translate(-50%, -20px) rotate(-8deg); } 70%, 100% { transform: translate(-20%, 14px) rotate(28deg); } }
+@keyframes outtake-banana { to { transform: translate(-50%, -15px) rotate(12deg); } }
+@media (max-width: 640px) {
+  #end-credits[open] { gap: 10px; padding: 12px; }
+  .credits-heading { padding-bottom: 10px; }
+  .credits-heading .eyebrow { font-size: 8px; }
+  .credits-heading h2 { font-size: 25px; }
+  #credits-ending-name { font-size: 9px; }
+  .credits-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(110px, .9fr); gap: 10px; }
+  .credits-outtakes { justify-content: start; }
+  #blooper-stage { height: auto; flex: 1; min-height: 75px; border-radius: 8px; }
+  #blooper-stage::after { font-size: 6px; left: 8px; top: 6px; }
+  #blooper-cast { padding-top: 20px; }
+  .blooper-dialogue { min-height: 68px; padding: 7px 0 0; }
+  #blooper-line { font-size: 13px; line-height: 1.3; margin-top: 4px; }
+  #blooper-speaker { font-size: 8px; }
+  .blooper-heading { margin-bottom: 5px; }
+  .blooper-heading h3 { font-size: 16px; }
+  #blooper-take { font-size: 8px; }
+  #blooper-prop { font-size: 7px; padding: 4px 6px; bottom: 8px; }
+  .blooper-footnote { display: none; }
+  #credits-viewport { border-left: 0; border-top: 1px solid #c5d5a42b; }
+  .credits-controls { padding-top: 8px; gap: 6px; }
+  #end-credits button { font-size: 10px; padding: 8px 10px; }
+  #credits-status { flex-basis: 100%; font-size: 9px; }
+  .credits-spacer { height: 80px; }
+  .credits-tail { height: 12px; }
+}
+@media (max-height: 500px) and (min-width: 641px) {
+  #end-credits { padding: 12px 20px; }
+  #end-credits[open] { gap: 8px; }
+  #blooper-stage { min-height: 80px; height: 32vh; }
+  .blooper-dialogue { min-height: 70px; padding-top: 8px; }
+  .blooper-footnote { display: none; }
+  .credits-heading h2 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #end-credits .blooper-actor, #end-credits #blooper-prop { animation: none !important; }
+}

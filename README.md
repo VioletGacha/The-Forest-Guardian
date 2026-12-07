@@ -8,6 +8,14 @@ Serve dist/ with any static web server, or open dist/index.html. There is no bui
 
 Original synthesized voice-like sounds follow the letter-by-letter dialogue. Audio begins only after a user gesture. Mute and text speed preferences persist in this browser. Instant text and reduced-motion preferences skip typing animation. No Nintendo audio or assets are used.
 
+### End credits and outtakes — December 7
+
+Every ending now opens a full-screen, dark-green end-credit sequence. All 13 supplied credits appear exactly as requested, including `SPEACIAL`, `MC: Y/N (you!)` and Mom's last-minute voice-acting withdrawal. The 84-second roll plays alongside four fictional animated character outtakes: Hayate's backwards entrance, Pip's lost cue cards, Maya's emergency banana checklist and a hot-mic dinner interruption. They reuse the existing character artwork, do not add recorded voices, and never change the actual story or notebook. A three-sentence coding joke follows the credit list, with the roll stopping at its beginning for reading.
+
+Use **Pause credits**, **Replay credits**, **Next blooper line** or **Back to ending**. Escape also closes the screen. The original ending, reflection and transcript remain underneath; **Watch credits & bloopers** on the ending card reopens the sequence. Scrolling manually pauses the roll. Reduced-motion mode starts with readable, manually scrollable credits and static portraits; Resume explicitly enables scrolling if wanted. Hidden tabs freeze the sequence, and closing or restarting cancels its animation frame. Both credits and outtakes remain in separate, concurrent panels on desktop and mobile, with inner scrolling on short screens.
+
+`dist/credits-content.js` contains the exact credit strings, outtake lines and final joke; `dist/credits.js` owns playback and cleanup, and `dist/credits.css` owns the isolated screen. `node verify-credits.cjs` checks content, timing and lifecycle with DOM/RAF stubs. The 48-path minigame/story harness also verifies automatic credits at every ending without state or transcript changes. Source/HTTP checks and a read-only audit support the implementation; no new browser-rendering or recorded-video certification is claimed.
+
 ### Folder-version minigames — December 1
 
 The four original minigames from `Forest-Guardians-source(2).zip` now run inside the existing story stage. They appear after you finish reading your reply to the corresponding protective choice:
