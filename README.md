@@ -1,5 +1,9 @@
 # Forest Guardians: The Forest Remembers
 
+## [Play the game](https://violetgacha.github.io/The-Forest-Guardian/)
+
+Open the link above to play the illustrated, interactive game in your browser. This GitHub repository page displays the source code and documentation; GitHub Pages runs the actual game. Watch or skip the opening film, enter your name, then choose **Begin your story**.
+
 Suzanna's Codefest prototype is now a branching visual novel about SDG 15, with one connected Southeast Asian forest and a volunteer from Singapore.
 
 ## GitHub Pages hosting

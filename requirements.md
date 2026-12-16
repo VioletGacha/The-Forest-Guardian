@@ -12,7 +12,7 @@ Keep the lighter animation behavior, opacity-only scene fades, reduced-motion ha
 
 ## GitHub and GitHub Pages
 
-The active authorized repository is VioletGacha/The-Forest-Guardian, selected by the owner during the GitHub connection. Prepare the existing static project for GitHub Pages without adding a backend or custom GitHub Actions workflow. The repository’s existing Pages source is main, root folder, with HTTPS enabled.
+The active authorized repository is VioletGacha/The-Forest-Guardian, selected by the owner during the GitHub connection. Push updates to this existing repository, not a new one, and make sure the published link shows the actual illustrated, interactive game rather than just documentation or a README. The repository README must prominently link to the playable game. Prepare the existing static project for GitHub Pages without adding a backend or custom GitHub Actions workflow. The repository’s existing Pages source is main, root folder, with HTTPS enabled.
 
 A repository-root entry must open the game under its project subdirectory and preserve query strings and section fragments. All required character artwork, opening video/poster and both music tracks must be committed, referenced by portable relative paths and served directly on Pages, with no Manus storage gateway or expiring asset links required. This supersedes the older requirement to keep video and music out of Git. Do not alter the film/audio content, game logic or visual design as part of hosting preparation.
 
