@@ -15,7 +15,7 @@ function setup(playResult = () => Promise.resolve()) {
     };
   }
   const video = map['opening-video'];
-  video.attributes.src = '/manus-storage/public/test.mp4';
+  video.attributes.src = 'assets/media/test.mp4';
   video.paused = true; video.ended = false; video.currentTime = 0;
   video.play = () => { video.paused = false; return playResult(); };
   video.pause = () => { video.paused = true; };
@@ -74,6 +74,6 @@ function setup(playResult = () => Promise.resolve()) {
   assert(html.includes('controls playsinline preload="metadata"'));
   assert(html.includes('class="welcome-overlay" hidden'));
   assert(html.indexOf('id="opening-overlay"') < html.indexOf('id="welcome-overlay"'));
-  assert(html.includes('/manus-storage/public/forest-guardians-opening_567c87e9.mp4'));
+  assert(html.includes('assets/media/forest-guardians-opening.mp4'));
   console.log('Passed: pre-game gate, Play/Resume, ended/Skip completion, playback failure fallback, skip race, sound preference, hidden-page pause, and HTML wiring.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

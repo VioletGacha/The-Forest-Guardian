@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163e31">
+  <meta name="description" content="Play Forest Guardians: The Forest Remembers, Suzanna’s branching forest adventure.">
+  <title>Forest Guardians · The forest remembers</title>
+  <script>
+    // Keep the same entry working on GitHub project Pages and any static host.
+    const game = new URL('./dist/', window.location.href);
+    game.search = window.location.search;
+    game.hash = window.location.hash;
+    window.location.replace(game.href);
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f5f6ed; color: #163e31; font: 18px/1.6 system-ui, sans-serif; }
+    main { max-width: 36rem; padding: 2rem; }
+    h1 { font: 500 clamp(2rem, 6vw, 3.5rem)/1.15 Georgia, serif; }
+    a { color: inherit; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The forest remembers.</h1>
+    <p>Opening Forest Guardians… <a href="./dist/">Enter the game</a>.</p>
+    <noscript><p>This interactive story needs JavaScript. Enable it in your browser, then enter the game.</p></noscript>
+  </main>
+</body>
+</html>
